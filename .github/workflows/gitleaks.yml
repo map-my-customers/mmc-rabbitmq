@@ -36,7 +36,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-          # Takes precedence over a .gitleaks.toml in the repo, so a pull request can't change the rules.
+          # Overrides any .gitleaks.toml in the repo, so a pull request can't change the rules. It can still mark a finding with gitleaks:allow or .gitleaksignore; both show in its diff.
           GITLEAKS_CONFIG_TOML: |
             [extend]
             useDefault = true
